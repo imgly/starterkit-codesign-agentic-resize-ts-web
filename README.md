@@ -28,7 +28,7 @@ Terms used below: **CE.SDK** is IMG.LY's design engine and editor. A
 (`@imgly/codesign-sdk`) gives an AI model the tools to read, change, preview
 and export designs. The **executor** is where those tools run a CE.SDK
 engine: IMG.LY's published Docker image,
-`imgly/codesign-executor:1.86.0`, which you run unchanged. The
+`imgly/codesign-executor:1.88.0`, which you run unchanged. The
 **runner** is your server that runs the resize job and its agent loop with
 those tools (`src/hosting/cloud/runner/`, a Node server).
 
@@ -177,8 +177,8 @@ it a token.
   (`EXECUTOR_TOKEN`) and refuses any request from a page, so no page can
   spend your licence through it.
 - **Each executor serves one conversation:** a resize run is one, and each
-  preview of an uploaded source another. An executor exits about 3½ minutes
-  after its conversation's last call (3 idle minutes, then 30 seconds) and
+  preview of an uploaded source another. An executor exits about a minute
+  after its conversation's last call (its idle timeout) and
   restarts empty, so three executors
   keep a run and two previews going; a fourth waits up to 60 s, then fails
   with a message. Add services to `compose.yaml` and URLs to `EXECUTOR_URLS`
